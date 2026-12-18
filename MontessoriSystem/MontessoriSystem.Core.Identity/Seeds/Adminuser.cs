@@ -24,6 +24,7 @@ namespace MontessoriSystem.Infrastructure.Identity.Seeds
                 Roles = new[]
                 {
                     Roles.Admin.ToString(),
+                    Roles.Profesor.ToString(),
                     Roles.Basico.ToString()
                 }
             });

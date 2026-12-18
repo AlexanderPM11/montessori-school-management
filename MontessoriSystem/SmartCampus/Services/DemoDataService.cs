@@ -183,6 +183,7 @@ namespace SmartCampus.Services
 
             var typeRegisterByName = await EnsureTypeRegistersAsync();
             var nationalityId = await _context.Nationality.OrderBy(x => x.Id).Select(x => (int?)x.Id).FirstOrDefaultAsync();
+            var relationshipPersonId = await _context.RelationshipPerson.OrderBy(x => x.Id).Select(x => (int?)x.Id).FirstOrDefaultAsync();
 
             var rooms = await UpsertRoomsAsync(institution.Id, teachers, typeRegisterByName);
             var groups = await UpsertGroupsAsync(rooms, gradeByName);
@@ -198,7 +199,8 @@ namespace SmartCampus.Services
                 typeRegisterByName,
                 fathers,
                 mothers,
-                nationalityId);
+                nationalityId,
+                relationshipPersonId);
 
             await UpsertAttendanceAsync(demoStudentEntries);
             await UpsertEvaluationsAsync(demoStudentEntries, subjects, subjectsByCode);
@@ -761,7 +763,8 @@ namespace SmartCampus.Services
             Dictionary<string, TypeRegister> typeRegisterByName,
             List<ApplicationUser> fathers,
             List<ApplicationUser> mothers,
-            int? nationalityId)
+            int? nationalityId,
+            int? relationshipPersonId)
         {
             var existingStudents = await _context.Students.ToListAsync();
             var entries = new List<DemoStudentEntry>();
@@ -804,7 +807,7 @@ namespace SmartCampus.Services
                     student.Email = $"estudiante.ejemplo.{number:00}@ejemplo.com";
                     student.Book = $"Libro {number:00}";
                     student.Folio = $"Folio {number:00}";
-                    student.RelationPersonLiveWith = "Padres";
+                    student.RelationPersonLiveWith = relationshipPersonId?.ToString();
                     student.CarriedPreprimary = roomDefinition.TypeName == "Inicial";
                     student.NEAE = "Ninguna";
                     student.DiseasesAllergic = "Ninguna";
