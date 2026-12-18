@@ -3,19 +3,29 @@ WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
-# Instala wkhtmltopdf correctamente
-RUN apt-get update && apt-get install -y \
-    wget \
-    fontconfig \
-    libjpeg62-turbo \
-    libxrender1 \
-    libxext6 \
-    xfonts-75dpi \
-    xfonts-base \
-    gdebi-core \
-    && wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-2/wkhtmltox_0.12.6.1-2.bullseye_amd64.deb \
-    && gdebi --non-interactive wkhtmltox_0.12.6.1-2.bullseye_amd64.deb \
-    && rm wkhtmltox_0.12.6.1-2.bullseye_amd64.deb
+# Debian 11 (Bullseye) fue archivado; sus mirrors de seguridad dejaron
+# de servir algunos paquetes y apt-get devolvía errores 404.
+# Redirige las fuentes a los repositorios históricos oficiales de Debian.
+RUN find /etc/apt -type f \( -name "*.list" -o -name "*.sources" \) \
+    -exec sed -i \
+        -e 's|https\?://deb.debian.org/debian-security|https://archive.debian.org/debian-security|g' \
+        -e 's|https\?://security.debian.org/debian-security|https://archive.debian.org/debian-security|g' \
+        -e 's|https\?://deb.debian.org/debian|https://archive.debian.org/debian|g' \
+        {} + \
+    && apt-get -o Acquire::Check-Valid-Until=false update \
+    && apt-get install -y --no-install-recommends \
+        wget \
+        fontconfig \
+        libjpeg62-turbo \
+        libxrender1 \
+        libxext6 \
+        xfonts-75dpi \
+        xfonts-base \
+    && wget -O /tmp/wkhtmltox.deb \
+        https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-2/wkhtmltox_0.12.6.1-2.bullseye_amd64.deb \
+    && apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb \
+    && rm -f /tmp/wkhtmltox.deb \
+    && rm -rf /var/lib/apt/lists/*
 
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
