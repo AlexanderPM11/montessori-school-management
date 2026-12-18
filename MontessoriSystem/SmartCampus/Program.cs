@@ -1,4 +1,5 @@
 ﻿using SmartCampus.Extentions;
+using SmartCampus.Services;
 using MontessoriSystem.Infrastructure.Identity;
 using MontessoriSystem.Core.Application;
 using MontessoriSystem.Infrastructure.Persistence;
@@ -27,6 +28,7 @@ builder.Services.AddApiVersioningExtension();
 builder.Services.AddSuaggerConfiguration();
 
 builder.Services.AddIdentityInfrastructureWebApi(builder.Configuration);
+builder.Services.AddScoped<DemoDataService>();
 
 builder.Services.AddSingleton<IActionContextAccessor, ActionContextAccessor>();
 builder.Services.AddHttpContextAccessor();

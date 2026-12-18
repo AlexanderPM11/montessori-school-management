@@ -1,10 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using MontessoriSystem.Core.Application.Enums;
 using MontessoriSystem.Infrastructure.Identity.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace MontessoriSystem.Infrastructure.Identity.Seeds
@@ -13,29 +9,23 @@ namespace MontessoriSystem.Infrastructure.Identity.Seeds
     {
         public static async Task SeedAsync(UserManager<ApplicationUser> userManager)
         {
-            ApplicationUser applicationUser = new ApplicationUser();
-            applicationUser.UserName = "basicuser";
-            applicationUser.FirstName = "Pedro";
-            applicationUser.LastName = "Martínez";
-            applicationUser.Email = "basic@democampus.com";
-            applicationUser.EmailConfirmed = true;
-            applicationUser.PhoneNumberConfirmed = true;
-            applicationUser.PhoneNumber = "809-555-0101";
-            applicationUser.EmailConfirmed = true;
-            applicationUser.Addres = "Santiago";
-            applicationUser.Gender = 1;
-            applicationUser.Statu =true;
-            applicationUser.IdentificationId = "000-000000-0";
-
-            if (userManager.Users.All(u => u.Id != applicationUser.Id))
+            await DemoUserSeedHelper.UpsertAsync(userManager, new DemoUserSeed
             {
-                var user = await userManager.FindByEmailAsync(applicationUser.Email);
-                if (user == null)
+                UserName = "ejemplo.correo.02.basico",
+                LegacyUserName = "basicuser",
+                Email = "ejemplo.correo.02.basico@ejemplo.com",
+                LegacyEmail = "basic@democampus.com",
+                FirstName = "Ejemplo",
+                LastName = "Correo 02 Basico",
+                PhoneNumber = "809-000-0002",
+                Address = "Dirección de ejemplo 02",
+                IdentificationId = "000-000000-0002",
+                Gender = 1,
+                Roles = new[]
                 {
-                    await userManager.CreateAsync(applicationUser,"123Pass$$word!");
-                    await userManager.AddToRoleAsync(applicationUser,Roles.Basico.ToString());
+                    Roles.Basico.ToString()
                 }
-            } 
+            });
         }
     }
 }

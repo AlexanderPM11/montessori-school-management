@@ -69,7 +69,7 @@ export const LoginFormik = () => {
             <button
               type="button"
               onClick={() => {
-                setFieldValue("email", "admin@democampus.com");
+                setFieldValue("email", "ejemplo.correo.01.admin@ejemplo.com");
                 setFieldValue("password", "123Pass$$word!");
                 ToastifyCustom({
                   type: "info",

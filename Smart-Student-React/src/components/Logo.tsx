@@ -31,14 +31,14 @@ export const Logo = ({ showLabel = true }: Props) => {
   };
 
   const demoUser = {
-    UserName: "AdminUser",
+    UserName: "ejemplo.correo.01.admin",
     Password: "123Pass$$word!",
-    FirstName: "Juan",
-    LastName: "Pérez Gómez",
-    Email: "admin@democampus.com",
-    PhoneNumber: "809-555-0100",
-    Address: "Santo Domingo",
-    IdentificationId: "000-000000-0",
+    FirstName: "Ejemplo",
+    LastName: "Correo 01 Admin",
+    Email: "ejemplo.correo.01.admin@ejemplo.com",
+    PhoneNumber: "809-000-0001",
+    Address: "Dirección de ejemplo 01",
+    IdentificationId: "000-000000-0001",
   };
 
   return (
